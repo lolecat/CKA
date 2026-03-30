@@ -1,6 +1,6 @@
 # CKA : Certified Kubernetes Administrator
 
-## 📋 **Exam Structure**
+## Exam Structure
 | Section | Weight |
 |---------|--------|
 | **Cluster architecture, installation and configuration** | 25% |
@@ -10,7 +10,7 @@
 | **Troubleshooting** | 30% |
 
 
-## 🎯 Study Sections
+## Study Sections
 
 <details>
 <summary><strong>Cluster architecture, installation and configuration</strong></summary>
@@ -65,13 +65,30 @@
 </details>
 
 
-## 📚 Resources used
+## Resources used
 
-- [Section 1 - Cluster architecture, installation and configuration]()
-- [Section 2 - Storage]()
-- [Section 3 - Services and networking]()
-- [Section 4 - Workload and scheduling]()
-- [Section 5 - Troubleshooting]()
+- [Section 1 - Cluster architecture, installation and configuration](./01%20-%20Cluster%20architecture,%20installation%20and%20configuration/readme.md)
+- [Section 2 - Storage](./02%20-%20Storage/readme.md)
+- [Section 3 - Services and networking](./03%20-%20Services%20and%20networking/readme.md)
+- [Section 4 - Workload and scheduling](./04%20-%20Workloads%20and%20scheduling/readme.md)
+- [Section 5 - Troubleshooting](./05%20-%20Troubleshooting/readme.md)
+
+
+## 🥇🏆Top-notch gold quality awesome contents 
+- [Iximiuz - Kubernetes the very hard way](https://labs.iximiuz.com/courses/kubernetes-the-very-hard-way-0cbfd997)
+- [Iximiuz - Kubernetes challenges](https://labs.iximiuz.com/challenges?category=kubernetes)
+
+
+## Other resources and usefull links  
+
+### Datadog Security Labs blog :
+- [Kubernetes security fundamentals: Introduction](https://securitylabs.datadoghq.com/articles/kubernetes-security-fundamentals-part-1/)
+- [Kubernetes security fundamentals: API Security](https://securitylabs.datadoghq.com/articles/kubernetes-security-fundamentals-part-2/)
+- [Kubernetes security fundamentals: Authentication](https://securitylabs.datadoghq.com/articles/kubernetes-security-fundamentals-part-3/)
+- [Kubernetes security fundamentals: Authorization](https://securitylabs.datadoghq.com/articles/kubernetes-security-fundamentals-part-4/)
+- [Kubernetes security fundamentals: Admission Control](https://securitylabs.datadoghq.com/articles/kubernetes-security-fundamentals-part-5/)
+- [Kubernetes security fundamentals: Networking](https://securitylabs.datadoghq.com/articles/kubernetes-security-fundamentals-part-6/)
+- [Kubernetes security fundamentals: PKI](https://securitylabs.datadoghq.com/articles/kubernetes-security-fundamentals-part-7/)
 
 
 
