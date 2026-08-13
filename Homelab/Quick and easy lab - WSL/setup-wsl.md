@@ -1,11 +1,11 @@
 
-Install a Ubuntu 24-04 instance (Powerhsell)
-```
+#### Install a Ubuntu 24-04 instance (Powershell)
+```powershell
 wsl --install Ubuntu-24.04 --location "D:\WSL\CKA" --name "lab-cka"
 ```
 
 
-Change the WSL Instance's hostname (WSL) :
+#### Change the WSL Instance's hostname (WSL) :
 ```bash
 sudo cat >> /etc/wsl.conf <<EOF
 [network]
@@ -13,7 +13,7 @@ hostname = lab
 EOF
 ```
 
-Install Docker (WSL) :
+#### Install Docker (WSL) :
 ```bash
 # Add Docker's official GPG key:
 sudo apt-get update
@@ -34,13 +34,13 @@ sudo apt-get update
 sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 ```
 
-Install Kubectl (WSL)
+#### Install Kubectl (WSL)
 ```bash
 curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
 sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
 ```
 
-Install Kind (WSL)
+#### Install Kind (WSL)
 ```bash
 [ $(uname -m) = x86_64 ] && curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.30.0/kind-linux-amd64
 
@@ -48,14 +48,14 @@ chmod +x ./kind
 sudo mv ./kind /usr/local/bin/kind
 ```
 
-Enabling completion for Kind and Kubectl (WSL)
+#### Enabling completion for Kind and Kubectl (WSL)
 ```bash
 echo 'source <(kubectl completion bash)'
 echo 'source <(kind completion bash)'
 . .bashrc
 ```
 
-Deploy a 3 nodes cluster (WSL)
+#### Deploy a 3 nodes cluster (WSL)
 ```bash
 mkdir ~/lab-cka && cd ~/lab-cka
 
@@ -85,7 +85,7 @@ EOF
 kind create cluster --config kind-config.yaml --name lab-cka
 ```
 
-Delete the cluster (WSL)
+#### Delete the cluster (WSL)
 ```bash
 kind delete cluster --name lab-cka
 ```

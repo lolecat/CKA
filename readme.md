@@ -51,7 +51,7 @@
 - Use ConfigMaps and Secrets to configure applications
 - Configure workload autoscaling
 - Understand the primitives used to create robust, self-healing, applications deployments
-- Configure Pods admission and scheduling (lmimts, node affinity, etc.)
+- Configure Pods admission and scheduling (limits, node affinity, etc.)
 </details>
 
 <details>
@@ -74,9 +74,12 @@
 - [Section 5 - Troubleshooting](./05%20-%20Troubleshooting/readme.md)
 
 
-## 🥇🏆Top-notch gold quality awesome contents 
+## 🥇🏆 Top-notch gold quality awesome contents 
 - [Iximiuz - Kubernetes the very hard way](https://labs.iximiuz.com/courses/kubernetes-the-very-hard-way-0cbfd997)
 - [Iximiuz - Kubernetes challenges](https://labs.iximiuz.com/challenges?category=kubernetes)
+- [VarJosh videos - CKA Certification Course 2025](https://www.youtube.com/playlist?list=PLmPit9IIdzwRjqD-l_sZBDdPlcSfKqpAt)
+- [VarJosh Github - CKA Certification Course 2025](https://github.com/CloudWithVarJosh/CKA-Certification-Course-2025/tree/main)
+- [[FR] Stephane Robert - Kubernetes](https://blog.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/)
 
 
 ## Other resources and usefull links  

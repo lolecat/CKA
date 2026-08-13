@@ -617,9 +617,10 @@ $(if (-not [string]::IsNullOrEmpty($GuestAdminSshPubKey)) {
     - $GuestAdminSshPubKey
 "})
 $(if (-not [string]::IsNullOrEmpty($GuestAdminSshPubKeyFile)) {
-"    ssh_authorized_keys:
-    - $(Get-Content -Path $GuestAdminSshPubKeyFile -Raw)
-"})
+  $keys = Get-Content -Path $GuestAdminSshPubKeyFile | Where-Object { $_.Trim() -ne "" }
+  $keyLines = $keys | ForEach-Object { "      - $_" }
+  "    ssh_authorized_keys:`n$($keyLines -join "`n")"
+})
 
 disable_root: true    # true: notify default user account / false: allow root ssh login
 ssh_pwauth: true      # true: allow login with password; else only with setup pubkey(s)

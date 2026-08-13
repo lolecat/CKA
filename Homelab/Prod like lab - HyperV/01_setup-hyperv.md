@@ -1,3 +1,8 @@
+> #### To-Do :
+> - [ ] Update the "Network setup" section to reflect the usage of external + internal vswitch
+> - [ ] Update the "VM deployment" section, changing the default gateway parameter to set it to the OPNsense LAN IP (192.168.33.254)
+
+
 ## The Lab
 
 I want to keep it simple and clean. So, we'll have 4 VMs running on my Win11 host, on a HyperV virtualizer.  
@@ -17,9 +22,9 @@ Network side, we'll have :
 - Subnet : 192.168.33.0/24
 - Host virtual interface : 192.168.33.1
 - VM interfaces : 192.168.33.[10..14]
-- NAT in place for the VMs subnet
 
-So that my host can access my VMs through its 192.168.33.1 virtual interface, and VMs can access Internet but remain isolated from my other networks.
+So that my host can access my VMs through its 192.168.33.1 virtual interface, and VMs can access Internet but remain isolated from my other networks.  
+More details about the network setup in the next chapter.  
 
 
 ### 1 - Initial Setup
@@ -49,8 +54,28 @@ So let's create a key pair for our future Ansible account, and add the generated
 ssh-keygen.exe -t ed25519 -C "ansible@homelab" -f './ansible' -N ""
 
 # Add the Ansible and personal public keys in a "pubkeys" file
-Get-Content -Path @("~/.ssh/id_rsa.pub", "./ansible.pub") >> pubkeys
+Get-Content -Path @("~/.ssh/id_rsa.pub", "./ansible.pub") >> pub_keys
 ```
+<details>
+<summary><strong>Note : </strong></summary>
+I modified the original "New-HyperVCloudImageVM.ps1" behavior. It didn't support a multi-keys file for the "GuestAdminSshPubKeyFile" parameter.
+So I modified the parameter's code section, where it populates the user-config file for cloud-init :  
+
+```powershell
+619     $(if (-not [string]::IsNullOrEmpty($GuestAdminSshPubKeyFile)) {
+620     $keys = Get-Content -Path $GuestAdminSshPubKeyFile | Where-Object { $_.Trim() -ne "" }
+621     $keyLines = $keys | ForEach-Object { "      - $_" }
+622     "    ssh_authorized_keys:`n$($keyLines -join "`n")"
+623     })
+```
+
+It : 
+- reads the content of the path specified in the "GuestAdminSshPubKeyFile" if not empy
+- filters out empty lines to avoid malformed YAML
+- formats each SSH public key with proper YAML list indentation
+- combines all keys into a single valid YAML block with the `ssh_authorized_keys:` header and correct line breaks
+</details>
+
 
 
 ### 2 - Network setup :
@@ -68,7 +93,7 @@ New-NetIPAddress -IPAddress $HostIP -PrefixLength 24 -InterfaceIndex $(Get-NetAd
 # Create a NAT rule to enable external communications
 New-NetNat -Name $Nat -InternalIPInterfaceAddressPrefix $Subnet
 
-# Enabling forwrding on the host's virtual interface, so it can act as a gateway. // Not necessary
+# Enabling forwrding on the host's virtual interface, so it can act as a gateway. // Not necessary, Windows handles it automatically
 # Set-NetIPInterface -InterfaceIndex $(Get-NetAdapter | ?{$_.Name -eq "vEthernet ($vSwitch)"}).ifIndex -Forwarding Enabled
 
 ```
@@ -80,7 +105,7 @@ New-NetNat -Name $Nat -InternalIPInterfaceAddressPrefix $Subnet
 Now that we have the right tool to deploy the VMs and our network correctly configured, we can deploy the VMS :
 
 ```powershell
-# Ensure that we're in the "hyperv-vm-provisioning" directory, containing all our required scripts
+# Ensure that we're in the "hyperv-vm-provisioning" directory, containing all the required scripts. Exec this script with admin rights (sudo for Powershell works well now ;) )
 Set-Location -Path ".\hyperv-vm-provisioning\"
 
 # Define VMs configurations with objects  
@@ -148,7 +173,7 @@ $VMs | %{
         -VirtualSwitchName Homelab `
         -GuestAdminUsername $_.User `
         -GuestAdminPassword $_.Password `
-        -GuestAdminSshPubKey ".\pub_keys"
+        -GuestAdminSshPubKeyFile "..\pub_keys"
 } 
 
 # Add the data disks to Storage
@@ -169,3 +194,15 @@ $StoragePath = "D:\HyperV\Storage"
 | Master-01 | 192.168.33.12 | 2 vCPU | 4 GB | 20 GB (OS) |
 | Node-01 | 192.168.33.13 | 2 vCPU | 2 GB | 20 GB (OS) |
 | Node-02 | 192.168.33.14 | 2 vCPU | 2 GB | 20 GB (OS) |
+
+### 4 - VM Snapshots
+
+Now that all our VMs are created and ready to be martyred, that'd be a good idea to snapshot them.
+
+```powershell
+$vms = Get-VM -Name "Ansible","Master*","Node*","Storage"
+$vms | Stop-VM
+
+$vms | %{ Checkpoint-VM -Name $_.Name -SnapshotName "clean_vm_$(Get-Date -Format 'yyyy-MM-dd')" }
+```
+
