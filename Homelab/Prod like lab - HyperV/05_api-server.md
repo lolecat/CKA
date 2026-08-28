@@ -1,6 +1,7 @@
 > #### To-Do :
 > - [ ] Clean up and format this doc
 > - [ ] Add some details and explanations
+> - [ ] Add  the TLS part : CA creation, apiserver + admin certs, apiserver service unit update, kubeconfig
 > - [ ] Add a "summary script" at the end, to one shot all the steps 
 
 ---
