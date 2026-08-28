@@ -146,3 +146,4 @@ sudo mkdir -p /etc/kubernetes/pki
 sudo cp /home/louis/ca.crt /etc/kubernetes/pki/
 ```
 
+
