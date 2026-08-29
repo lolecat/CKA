@@ -141,9 +141,119 @@ sudo scp ca.crt louis@192.168.33.12:/home/louis/ca.crt
 
 > The following commands need to run on the worker node
 
+Move the copied CA cert file to /etc/kubernetes/pki directory
 ```bash
 sudo mkdir -p /etc/kubernetes/pki
 sudo cp /home/louis/ca.crt /etc/kubernetes/pki/
 ```
 
+Update the kubelet configuration to require authentication :
+```bash
+cat <<EOF | sudo tee /var/lib/kubelet/config.d/70-authnz.conf
+apiVersion: kubelet.config.k8s.io/v1beta1
+kind: KubeletConfiguration
 
+authentication:
+  anonymous:
+    enabled: false
+  webhook:
+    enabled: false
+  x509:
+    clientCAFile: /etc/kubernetes/pki/ca.crt
+
+authorization:
+  mode: AlwaysAllow
+EOF
+```
+
+Create the bootstrap kubeconfig :
+```bash
+sudo kubectl config set-cluster default \
+    --kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf \
+    --certificate-authority=/etc/kubernetes/pki/ca.crt \
+    --embed-certs=true \
+    --server=https://192.168.33.11:6443
+
+sudo kubectl config set-credentials default \
+    --kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf \
+    --token=abcdef.0123456789abcdef
+
+sudo kubectl config set-context default \
+    --kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf \
+    --cluster=default \
+    --user=default
+
+sudo kubectl config use-context default \
+    --kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf
+```
+
+Update the kubelet service unit file :
+```bash
+cat <<EOF | sudo tee /etc/systemd/system/kubelet.service
+[Unit]
+Description=Kubernetes Kubelet
+Documentation=https://kubernetes.io
+After=containerd.service
+Requires=containerd.service
+
+[Service]
+Type=notify
+
+ExecStart=/usr/local/bin/kubelet \
+  --config-dir=/var/lib/kubelet/config.d/ \
+  --bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf \
+  --kubeconfig=/etc/kubernetes/kubelet.conf
+
+ExecStartPre=-/bin/mkdir -p /var/lib/kubelet/config.d/
+
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+EOF
+```
+
+Restart the kubelet service :
+```bash
+sudo systemctl daemon-reload
+sudo systemctl restart kubelet
+```
+
+<br>
+
+---
+
+Command to display the node CSR's content :
+```bash
+kubectl get csr <node-csr-name> --output jsonpath="{.spec.request}" | base64 -d | openssl req -noout -text
+```
+Output :
+```
+Certificate Request:
+    Data:
+        Version: 1 (0x0)
+        Subject: O = system:nodes, CN = system:node:node-01
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit)
+                pub:
+                    04:f0:43:f2:91:0c:b3:bf:df:af:81:67:4e:98:c0:
+                    d5:a2:15:4f:44:51:18:bf:6c:5c:8f:8d:89:5a:7f:
+                    f3:e6:64:9f:1a:7a:0d:b2:7d:0f:95:91:91:70:66:
+                    2a:5f:52:35:a2:30:03:6d:65:6e:5d:d5:9b:5d:69:
+                    4f:33:72:71:bf
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        Attributes:
+            (none)
+            Requested Extensions:
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:45:02:20:53:f7:23:22:0b:67:5f:ad:18:bb:54:b3:18:d8:
+        d1:8f:e8:03:e4:4c:47:b5:f3:21:4f:d5:87:00:01:a4:04:45:
+        02:21:00:ae:41:96:40:75:c8:73:df:41:79:ce:6a:61:d6:9d:
+        b9:b5:fd:0b:9c:64:db:f3:5c:46:2e:62:a9:0a:43:41:e9
+```
+
+Note that my node's hostname is "Node-01", but the subject sent in the CSR is "node-01" : kubelet automatically converts hostnames in lowercase in order to respect the kubernetes naming convention.

@@ -31,7 +31,7 @@ More details about the network setup in the next chapter.
 
 Prepare the work directory, and download the [hyperv-vm-provisioning](https://github.com/schtritoff/hyperv-vm-provisioning/tree/master) project :
 ```powershell
-New-Item -ItemType Directory -Path '~/OneDrive/Certifications/CKA/Homelab/Prod like lab - HyperV' | Set-Location
+New-Item -ItemType Directory -Path '~/OneDrive/Certifications/CKA/Homelab/Yolo lab - The very hard way' | Set-Location
 
 # Download the project :
 Set-ExecutionPolicy Bypass -Scope Process -Force 
@@ -203,6 +203,6 @@ Now that all our VMs are created and ready to be martyred, that'd be a good idea
 $vms = Get-VM -Name "Ansible","Master*","Node*","Storage"
 $vms | Stop-VM
 
-$vms | %{ Checkpoint-VM -Name $_.Name -SnapshotName "clean_vm_$(Get-Date -Format 'yyyy-MM-dd')" }
+$vms | %{Checkpoint-VM -Name $_.Name -SnapshotName "clean_vm_$(Get-Date -Format 'yyyy-MM-dd')"}
 ```
 
