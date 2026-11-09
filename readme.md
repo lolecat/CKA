@@ -74,7 +74,7 @@
 - [Section 5 - Troubleshooting](./05%20-%20Troubleshooting/readme.md)
 
 
-## 🥇🏆 Top-notch gold quality awesome contents 
+## 🏆 Top-notch gold quality awesome contents 
 - [Iximiuz - Kubernetes the very hard way](https://labs.iximiuz.com/courses/kubernetes-the-very-hard-way-0cbfd997)
 - [Iximiuz - Kubernetes challenges](https://labs.iximiuz.com/challenges?category=kubernetes)
 - [VarJosh videos - CKA Certification Course 2025](https://www.youtube.com/playlist?list=PLmPit9IIdzwRjqD-l_sZBDdPlcSfKqpAt)
@@ -82,16 +82,9 @@
 - [[FR] Stephane Robert - Kubernetes](https://blog.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/)
 
 
-## Other resources and usefull links  
+## Labs
 
-### Datadog Security Labs blog :
-- [Kubernetes security fundamentals: Introduction](https://securitylabs.datadoghq.com/articles/kubernetes-security-fundamentals-part-1/)
-- [Kubernetes security fundamentals: API Security](https://securitylabs.datadoghq.com/articles/kubernetes-security-fundamentals-part-2/)
-- [Kubernetes security fundamentals: Authentication](https://securitylabs.datadoghq.com/articles/kubernetes-security-fundamentals-part-3/)
-- [Kubernetes security fundamentals: Authorization](https://securitylabs.datadoghq.com/articles/kubernetes-security-fundamentals-part-4/)
-- [Kubernetes security fundamentals: Admission Control](https://securitylabs.datadoghq.com/articles/kubernetes-security-fundamentals-part-5/)
-- [Kubernetes security fundamentals: Networking](https://securitylabs.datadoghq.com/articles/kubernetes-security-fundamentals-part-6/)
-- [Kubernetes security fundamentals: PKI](https://securitylabs.datadoghq.com/articles/kubernetes-security-fundamentals-part-7/)
-
-
+- [Quick and easy lab with Kind](./Homelab/Quick%20and%20easy%20lab%20-%20WSL%20and%20Kind/)
+- [Prod like lab with Kubeadm](./Homelab/Prod%20like%20lab%20-%20Kubeadm/)
+- [Yolo lab : "The Very Hard Way"](./Homelab/Yolo%20lab%20-%20The%20very%20hard%20way/)  
 
